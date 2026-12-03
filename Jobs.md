@@ -1,4 +1,4 @@
-Written against v0.21.0.
+Written against v0.22.0.
 
 The jobs of `ci.yml`, the runners each is classified for, and the PHP and PCOV setup they share. Each job's `# Legs:` line in [`.github/workflows/ci.yml`](https://github.com/UAMS-Web/uams-ci-workflows/blob/main/.github/workflows/ci.yml) states its classification and the evidence for it; the code-quality skill's "Which jobs run on which operating system" section in `UAMS-Web/uams-claude-skills` holds that evidence. A job with no recorded evidence is classified for all three. The classification says which runners a job can run on, not which it does: a caller that passes no leg input gets `ubuntu-latest` only for every job, and `linux-only: false` runs each job on the runners named here (see [Choosing runners for each job](Choosing-runners-for-each-job)).
 
@@ -13,6 +13,7 @@ The jobs of `ci.yml`, the runners each is classified for, and the PHP and PCOV s
 | `pint` | Pint | Linux only | always on |
 | `rector` | Rector | Linux only | always on |
 | `phpstan` | PHPStan | Linux only | always on |
+| `mutation` | Mutation (calls `mutate.yml`; holds the four jobs below) | none of its own | `mutate` or `mutate-ignore` |
 | `mutate-ignore` | Mutation annotations (none inert) | all three | `mutate` or `mutate-ignore` |
 | `mutate-plan` | Plan the mutation shards | Linux only | `mutate` |
 | `mutate-coverage` | Coverage report for the mutation shards | `ubuntu-latest` only | `mutate` |
@@ -30,7 +31,7 @@ The jobs of `ci.yml`, the runners each is classified for, and the PHP and PCOV s
 | `changed-tests` | Changed tests against base | Linux only | `changed-tests` |
 | `result` | Chain result | `ubuntu-latest` | always runs (`if: always()`) |
 
-A check name is followed by its runner, `(<operating system>)`, and a mutation shard adds `, shard <n> of <count>`. Called from a caller's `checks` job, each reports as `checks / <check name> (<operating system>)`.
+A check name is followed by its runner, `(<operating system>)`, and a mutation shard adds `, shard <n> of <count>`. Called from a caller's `checks` job, each reports as `checks / <check name> (<operating system>)`. The four mutation jobs sit inside the `mutation` call job, which `ci.yml` runs after `rector` and `phpstan`, so their checks read `checks / Mutation / <check name> (<operating system>)`. Since v0.22.0 `mutate-ignore` and `mutate-plan` wait for `rector` and `phpstan` as well, where before only `mutate` and `mutate-coverage` did.
 
 ## Chain result
 
