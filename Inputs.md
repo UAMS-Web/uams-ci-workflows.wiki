@@ -1,4 +1,4 @@
-Written against v0.22.0.
+Written against v0.23.0.
 
 The inputs of `ci.yml`, which a caller passes with `with:`. Every input has a default, so a caller that passes none runs the chain with those defaults. Job ids in a list are separated by spaces. The source of truth is the `on.workflow_call.inputs` block of [`.github/workflows/ci.yml`](https://github.com/UAMS-Web/uams-ci-workflows/blob/main/.github/workflows/ci.yml) at the tag a caller pins.
 
@@ -37,6 +37,7 @@ See [Choosing runners for each job](Choosing-runners-for-each-job).
 | `mutate-ignore` | boolean | `false` | Run the `mutate-ignore` job when `mutate` is `false`. It audits the `@pest-mutate-ignore` annotations without a mutation pass. It runs whenever `mutate` is `true`. Needs `check-mutate-ignore.php` from the `pest-testing` skill. |
 | `mutate-ignore-paths` | string | empty | Paths the `mutate-ignore` job scans for annotations. Empty keeps the script's default, whichever of `app`, `src` and `tests` exist. A WordPress plugin names its source directory, such as `includes`. A path with a space cannot be named. |
 | `mutate-paths` | string | `src` | Paths the `mutate` job selects changed PHP files from, the paths `composer mutate` passes to `--path`. |
+| `mutate-parallel` | boolean | `false` | Passes `--parallel` to `composer mutate` in every mode, so the mutants of the `mutate` job run concurrently. For a changed file with so many mutants that a serial run does not fit the `360`-minute cap. Needs a `composer mutate` script that forwards its arguments to Pest and the `uams-web/patches-pest-plugin-mutate` patches. |
 | `mutate-timeout-minutes` | number | `45` | Timeout of the `mutate` job on a pull request or a push. A value above `360`, the longest job GitHub runs, is clamped to `360`. |
 | `mutate-full-timeout-minutes` | number | `180` | Timeout of the `mutate` job on a `schedule` or `workflow_dispatch` run, which mutates everything. |
 | `mutate-shards` | number | `1` | Number of jobs a scheduled or dispatched run splits the full pass across, balanced by file size. Clamped to the number of files and to 100. A value that is not a whole number of 1 or more fails the run. |
