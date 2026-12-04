@@ -1,4 +1,4 @@
-Written against v0.23.2.
+Written against v0.23.3.
 
 The inputs of `ci.yml`, which a caller passes with `with:`. Every input has a default, so a caller that passes none runs the chain with those defaults. Job ids in a list are separated by spaces. The source of truth is the `on.workflow_call.inputs` block of [`.github/workflows/ci.yml`](https://github.com/UAMS-Web/uams-ci-workflows/blob/main/.github/workflows/ci.yml) at the tag a caller pins.
 
@@ -84,7 +84,7 @@ See [Running the full mutation pass](Running-the-full-mutation-pass).
 | `phpcs` | boolean | `false` | Run the `phpcs` job. |
 | `phpcs-command` | string | `composer test:phpcs` | The command it runs after a locked Composer install: the WordPress security sniffs. |
 | `guard` | boolean | `false` | Run the `guard` job, which fails when a tracked path looks like a secret or personal data. |
-| `guard-patterns` | string | empty | Extra extended regular expressions, separated by spaces or newlines, matched against each tracked path. They add to the built-in patterns (`wp-config.php`, `.sql`, `.csv`, `.tsv`, `.xlsx`, `.env`, `.pem`, `.key`) and never replace them. |
+| `guard-patterns` | string | empty | Extra extended regular expressions, separated by spaces or newlines, matched against each tracked path. They add to the built-in patterns (`wp-config.php`, `.sql`, `.csv`, `.tsv`, `.xlsx`, `.env`, `.pem`, `.key`) and never replace them. A tracked `.env.example` is the one name the built-in `.env` pattern lets through. |
 | `dev-lint` | boolean | `false` | Run the `dev-lint` job, which runs `php -l` on every PHP file under the development PHP. |
 | `dev-lint-exclude` | string | empty | Paths `dev-lint` skips, relative to the repository root, with no spaces inside a path. `vendor` and `node_modules` are always skipped. |
 | `changed-tests` | boolean | `false` | Run the `changed-tests` job, which runs a pull request's changed test files against the base branch's source and reports each file. It reports and never gates, so only a comparison that could not run fails it. Needs the `pest-testing` skill's `changed-tests-against-base.mjs`. |

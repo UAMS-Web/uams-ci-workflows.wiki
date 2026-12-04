@@ -1,4 +1,4 @@
-Written against v0.23.2.
+Written against v0.23.3.
 
 Several jobs are off until the caller passes `true` for the input of the same name. Most run a command the caller names in a `<job>-command` input. A job switched off reports `skipped`, and `Chain result` accepts that skip; a job switched on and skipped for any other reason fails the chain.
 
@@ -43,7 +43,7 @@ Several jobs are off until the caller passes `true` for the input of the same na
 
     A plugin that does not receive the `pest-testing` skill also passes `global-test-symbols: false`. Its WordPress integration matrix stays a plain job in the caller, listed in the `needs:` of its `CI` job; that job can use the [`wordpress-integration` action](Jobs#wordpress-integration-environment). A plugin whose mutation pass boots WordPress passes `mutate-wordpress: true` ([Running the full mutation pass](Running-the-full-mutation-pass)).
 
-**Note:** `guard-patterns` adds to the built-in patterns (`wp-config.php`, `.sql`, `.csv`, `.tsv`, `.xlsx`, `.env`, `.pem`, `.key`) and never replaces them. `dev-lint` always skips `vendor` and `node_modules`.
+**Note:** `guard-patterns` adds to the built-in patterns (`wp-config.php`, `.sql`, `.csv`, `.tsv`, `.xlsx`, `.env`, `.pem`, `.key`) and never replaces them. A tracked `.env.example` is the one name the built-in `.env` pattern lets through. `dev-lint` always skips `vendor` and `node_modules`.
 
 ## Reference
 
