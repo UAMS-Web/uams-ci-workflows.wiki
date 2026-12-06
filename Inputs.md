@@ -1,4 +1,4 @@
-Written against v0.23.3.
+Written against v0.24.0.
 
 The inputs of `ci.yml`, which a caller passes with `with:`. Every input has a default, so a caller that passes none runs the chain with those defaults. Job ids in a list are separated by spaces. The source of truth is the `on.workflow_call.inputs` block of [`.github/workflows/ci.yml`](https://github.com/UAMS-Web/uams-ci-workflows/blob/main/.github/workflows/ci.yml) at the tag a caller pins.
 
@@ -26,6 +26,9 @@ See [Choosing runners for each job](Choosing-runners-for-each-job).
 | --- | --- | --- | --- |
 | `pest` | boolean | `true` | Run the `pest` job. Pass `false` where the suite runs as the caller's own jobs (private submodules, a secret, shards); the skip is accepted by `Chain result`. |
 | `pest-command` | string | `composer test` | The command the `pest` job runs. The default runs with a JUnit report and the skip-baseline and slowest-class checks that read it; any other command runs as given, and those two checks are skipped because no report is written. |
+| `pest-postgres-image` | string | `''` | A postgres image, such as `postgres:17`, that the `pest` job starts as a database service on `127.0.0.1` port `5432`, with no password. The service is Linux only, so a `pest` job that also asks for a Windows or macOS leg fails there. The `changed-tests` and `mutate` jobs get no database; a suite that needs one for them keeps those jobs in the caller. |
+| `pest-postgres-user` | string | `postgres` | The role `pest-postgres-image` creates. It has no password, because the service accepts every connection and lives only for the job. |
+| `pest-postgres-database` | string | `postgres` | The database `pest-postgres-image` creates. |
 | `share-floor-seconds` | number | `10` | Summed class time, in seconds, below which the `Slowest class` step skips its share check. `0` never skips it. |
 | `global-test-symbols` | boolean | `true` | Run the `Global test symbols` step, which guards `pest --parallel` with a script of the `pest-testing` skill. Pass `false` in a repository that does not receive that skill. |
 
@@ -38,9 +41,10 @@ See [Choosing runners for each job](Choosing-runners-for-each-job).
 | `mutate-ignore-paths` | string | empty | Paths the `mutate-ignore` job scans for annotations. Empty keeps the script's default, whichever of `app`, `src` and `tests` exist. A WordPress plugin names its source directory, such as `includes`. A path with a space cannot be named. |
 | `mutate-paths` | string | `src` | Paths the `mutate` job selects changed PHP files from, the paths `composer mutate` passes to `--path`. |
 | `mutate-parallel` | boolean | `false` | Passes `--parallel` to `composer mutate` in every mode, so the mutants of the `mutate` job run concurrently. For a changed file with so many mutants that a serial run does not fit the `360`-minute cap. Needs a `composer mutate` script that forwards its arguments to Pest and the `uams-web/patches-pest-plugin-mutate` patches. |
+| `mutate-php-ini-values` | string | `''` | PHP ini settings for the `mutate-coverage` job and every `mutate` shard, in the form setup-php's `ini-values` takes, such as `zend.assertions=1, pcre.jit=0`. They are written to `php.ini`, so the parallel workers and the mutant processes read them too, and each job prints the value PHP reports for every setting named. A suite that needs `zend.assertions=1` fails under the production default of `-1` without it. It reaches no other job. |
 | `mutate-timeout-minutes` | number | `45` | Timeout of the `mutate` job on a pull request or a push. A value above `360`, the longest job GitHub runs, is clamped to `360`. |
 | `mutate-full-timeout-minutes` | number | `180` | Timeout of the `mutate` job on a `schedule` or `workflow_dispatch` run, which mutates everything. |
-| `mutate-shards` | number | `1` | Number of jobs a scheduled or dispatched run splits the full pass across, balanced by file size. Clamped to the number of files and to 100. A value that is not a whole number of 1 or more fails the run. |
+| `mutate-shards` | number | `1` | Number of jobs a scheduled or dispatched run splits the full pass across, balanced by file size. Clamped to the number of files and to 100; a plan clamped to one job still mutates only the files under `mutate-paths` (fixed after v0.23.3). A value that is not a whole number of 1 or more fails the run. |
 | `mutate-advisory` | boolean | `false` | Run the `mutate` job, every shard of it, without its result gating `Chain result` or the caller's call job. A failing shard still reports its own check as failed, with its annotation, and its result reads `success` to `Chain result` and to a caller's aggregate job. `mutate-plan` still gates. Added after v0.14.0. |
 | `mutate-submodules` | string | empty | Paths of the caller's submodules the `mutate` job checks out, at depth 1. Empty checks out none. A path `.gitmodules` does not register as a submodule fails the job. A private submodule also needs the `mutate-submodules-token` secret. Added after v0.14.0. |
 | `mutate-submodules-recursive` | boolean | `false` | Check out the submodules nested inside the ones `mutate-submodules` names as well. Added after v0.14.0. |
