@@ -1,4 +1,4 @@
-Written against v0.26.1.
+Written against v0.27.0.
 
 The inputs of `ci.yml`, which a caller passes with `with:`. Every input has a default, so a caller that passes none runs the chain with those defaults. Job ids in a list are separated by spaces. The source of truth is the `on.workflow_call.inputs` block of [`.github/workflows/ci.yml`](https://github.com/UAMS-Web/uams-ci-workflows/blob/main/.github/workflows/ci.yml) at the tag a caller pins.
 
@@ -29,6 +29,8 @@ See [Choosing runners for each job](Choosing-runners-for-each-job).
 | `pest-postgres-image` | string | `''` | A postgres image, such as `postgres:17`, that the `pest` job starts as a database service on `127.0.0.1` port `5432`, with no password. The service is Linux only, so a `pest` job that also asks for a Windows or macOS leg fails there. The `changed-tests` and `mutate` jobs get no database; a suite that needs one for them keeps those jobs in the caller. |
 | `pest-postgres-user` | string | `postgres` | The role `pest-postgres-image` creates. It has no password, because the service accepts every connection and lives only for the job. |
 | `pest-postgres-database` | string | `postgres` | The database `pest-postgres-image` creates. |
+| `pest-mysql-image` | string | `''` | A mysql image, such as `mysql:8.4`, that the `pest` job starts as a database service on `127.0.0.1` port `3306`. The user is `root` with no password, and the database is `pest-mysql-database`. The service is Linux only, so a `pest` job that also asks for a Windows or macOS leg fails there. The `changed-tests` and `mutate` jobs get no database; a suite that needs one for them keeps those jobs in the caller. |
+| `pest-mysql-database` | string | `testing` | The database `pest-mysql-image` creates, which the `root` user owns. |
 | `share-floor-seconds` | number | `10` | Summed class time, in seconds, below which the `Slowest class` step skips its share check. `0` never skips it. |
 | `global-test-symbols` | boolean | `true` | Run the `Global test symbols` step, which guards `pest --parallel` with a script of the `pest-testing` skill. Pass `false` in a repository that does not receive that skill. |
 
