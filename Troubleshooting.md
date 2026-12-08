@@ -1,4 +1,4 @@
-Written against v0.27.0.
+Written against v0.27.1.
 
 One entry per error a run prints. Each heading names what the reader sees; the exact log line is under it.
 
@@ -151,7 +151,7 @@ The same line is printed for `encoding-guard`, `floor-lint`, `download-archive` 
 
     job `<id>` ran on <runners>, expected <runners> (<detail>)
 
-**Cause:** a job ran on fewer or more runners than its classification and the caller's inputs give. A job skipped before its matrix expanded shows as `no runner`.
+**Cause:** a job ran on fewer or more runners than its classification and the caller's inputs give. A job that never started (a check run concluded `skipped`) shows as `no runner`.
 
 **Fix:** read the job's `# Legs:` line and the inputs passed. A job that did not start because one it needs failed is fixed by fixing that job. See [Choosing runners for each job](Choosing-runners-for-each-job).
 
