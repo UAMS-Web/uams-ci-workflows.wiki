@@ -14,6 +14,7 @@
 *   [Checking pull-request bodies](Checking-pull-request-bodies)
 *   [Running CodeQL with excluded paths](Running-CodeQL-with-excluded-paths)
 *   [Running host-app tests](Running-host-app-tests)
+*   [Moving consumers to a new release](Moving-consumers-to-a-new-release)
 
 **Troubleshooting**
 
