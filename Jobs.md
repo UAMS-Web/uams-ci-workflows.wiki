@@ -7,6 +7,7 @@ The jobs of `ci.yml`, the runners each is classified for, and the PHP and PCOV s
 | `composer-validate` | Composer validate (composer.lock freshness) | Linux only | `php-checks` |
 | `synced-files` | Synced files (no hand-edited rules or skills) | Linux only | always on |
 | `no-emoji` | No emoji in durable records | Linux only | always on |
+| `no-em-dashes` | No em dashes in durable records | Linux only | always on |
 | `aggregate-needs` | Aggregate needs | Linux only | always on |
 | `pint` | Pint | Linux only | `php-checks` |
 | `rector` | Rector | Linux only | `php-checks` |
@@ -31,6 +32,8 @@ The jobs of `ci.yml`, the runners each is classified for, and the PHP and PCOV s
 | `guard` | Guard against tracked secrets or personal data | Linux only | `guard` |
 | `dev-lint` | PHP lint (development PHP) | Linux only | `dev-lint` |
 | `changed-tests` | Changed tests against base | Linux only | `changed-tests` |
+| `spell` | Spell check | Linux only | `spell` |
+| `parallel-safety` | Parallel-safe tests | Linux only | `parallel-safety` |
 | `integration` | Integration | Linux only | `integration` |
 | `integration-floor` | Integration floor | Linux only | `integration` |
 | `result` | Chain result | `ubuntu-latest` | always runs (`if: always()`) |
